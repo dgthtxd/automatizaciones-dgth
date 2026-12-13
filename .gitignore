@@ -1,0 +1,34 @@
+# Datos, salidas y multimedia (PII / Capturas internas)
+data/
+output/
+especiales/
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.avi
+*.mov
+*.zip
+
+# Archivos de configuración y sistema del servidor (/home/dgth)
+.env
+.odbc.ini
+.pki/
+.viminfo
+.local/
+.wdm/
+.bash_history
+.cache/
+.ssh/
+
+# Binarios, controladores web y entornos Python
+bin/
+chromedriver*
+__pycache__/
+*.py[cod]
+venv/
+.venv/
