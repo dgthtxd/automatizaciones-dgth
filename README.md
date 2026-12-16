@@ -1,7 +1,7 @@
 # Automatizaciones DGTH — Repositorio de Procesos y Scripts Python
 
 ## 1. Descripción General
-Repositorio oficial de los scripts y módulos de automatización en Python de la Dirección General de Gestión del Talento Humano (DGTH), ejecutados sobre el servidor Linux (`/home/dgth/`).
+Repositorio  de los scripts y módulos de automatización en Python de la Dirección General de Gestión del Talento Humano (DGTH), ejecutados sobre el servidor Linux (`/home/dgth/`).
 
 > **Nota de Auditoría y Control de Versiones:** Este repositorio fue reorganizado a partir del respaldo histórico del servidor (`v1.0.0-inicial`) para separar el código fuente productivo de los datos operativos, archivos multimedia, binarios y configuraciones del sistema operativo.
 
