@@ -9,18 +9,39 @@ Repositorio oficial de los scripts y módulos de automatización en Python de la
 
 ## 2. Estructura de Módulos del Repositorio
 
-| Módulo / Carpeta | Propósito Operativo |
-| :--- | :--- |
-| **`sira/`** | Pipelines de procesamiento y carga masiva de `practicantes/` (PEAS) y `administrativos/` (DP) hacia Kissflow / SIRA. |
-| **`activos/`** | Extracción y consolidación de nómina y personal activo. |
-| **`alta/`** | Automatización de procesos de alta de personal. |
-| **`boletas_pago/`** | Procesamiento y gestión automatizada de boletas de pago. |
-| **`cuenta/`** | Gestión y validación automatizada de cuentas institucionales. |
-| **`marcaciones/`** | Procesamiento de registros de asistencia, marcaciones y casos especiales. |
-| **`nacionalidad/`** | Validación y actualización de registros de nacionalidad. |
-| **`odbc/`** | Scripts de consulta y extracción vía conectores ODBC. |
-| **`renovaciones_practicantes/`** | Gestión automatizada de renovaciones de convenios de practicantes. |
-| **`tests/`** | Scripts de prueba y validación de navegadores (`test_selenium.py`, `test_playwright.py`). |
+```text
+automatizaciones-dgth/
+├── activos/script/                  # Extracción, scraping (Fabric/web) y transformación de personal activo
+├── alta/script/                     # Flujo RPA paso a paso (paso_01 a paso_10) para alta de personal
+├── boletas_pago/script/             # Gestión y procesamiento automatizado de boletas de pago
+├── cuenta/script/                   # Gestión, validación y grabación de flujo de cuentas institucionales
+├── marcaciones/
+│   ├── modulos/                     # Lógica modular (Centuria, exportación, checkpoints, correo)
+│   └── script/                      # Ejecución principal, Liderman y carga a Centuria
+├── nacionalidad/script/             # Validación y actualización de registros de nacionalidad
+├── odbc/script/                     # Consultas vía ODBC y sincronización con NocoDB / dependientes
+├── renovaciones_practicantes/scripts/ # Consolidación de históricos y renovación de convenios PEA
+├── sira/
+│   ├── administrativos/script/      # Carga masiva DP y sincronización Fabric/SIRA
+│   └── practicantes/script/         # Procesamiento PEA y consolidación histórica para SIRA
+├── tags/                            # Scripts de prueba de navegación (test-playwright.py, test-selenium.py)
+├── .gitignore                       # Exclusión de datos (PII), credenciales, logs y binarios
+├── requirements.txt                 # Dependencias Python del entorno
+└── readme.md                        # Documentación general del repositorio
+```
+
+| Módulo / Carpeta | Scripts Principales | Propósito Operativo |
+| :--- | :--- | :--- |
+| **`activos/script/`** | `scraping_fabric.py`, `scraping_activos.py`, `Transformacion.py`, `carpeta.py` | Extracción y consolidación de nómina y personal activo desde Fabric y portales web. |
+| **`alta/script/`** | `main.py`, `browser.py`, `paso_01_login.py` … `paso_10_final.py` | Automatización RPA secuencial para el registro de alta de personal. |
+| **`boletas_pago/script/`** | *(En migración / mantenimiento)* | Procesamiento y gestión automatizada de boletas de pago. |
+| **`cuenta/script/`** | `main.py`, `actions.py`, `browser.py`, `recorder.py` | Gestión y validación automatizada de cuentas institucionales. |
+| **`marcaciones/`** | `modulos/main.py`, `pipeline.py`, `script/centuria.py`, `liderman.py` | Procesamiento de registros de asistencia, marcaciones y carga en Centuria. |
+| **`nacionalidad/script/`** | `nacionalidad.py` | Validación y actualización de registros de nacionalidad. |
+| **`odbc/script/`** | `BD.py`, `dataset.py`, `nocodb.py`, `personal_dependientes.py` | Scripts de consulta vía conectores ODBC y sincronización con NocoDB. |
+| **`renovaciones_practicantes/scripts/`** | `Activos.py`, `PEA.py`, `Union historico 04-08.py` | Gestión automatizada de renovaciones de convenios de practicantes. |
+| **`sira/`** | `administrativos/script/Subida masiva DP.py`, `practicantes/script/PEA.py` | Pipelines de procesamiento y carga masiva de practicantes y administrativos hacia SIRA. |
+| **`tags/`** | `test-playwright.py`, `test-selenium.py` | Scripts de prueba y validación de controladores de navegador. |
 
 ---
 
@@ -34,7 +55,9 @@ Repositorio oficial de los scripts y módulos de automatización en Python de la
 ---
 
 ## 4. Requisitos e Instalación en Servidor
+
 ```bash
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
+```
